@@ -74,7 +74,7 @@ public class Luchador implements Imprimible
         // TODO Ejercicio 3.2
         int vida = puntosVida - cantidad;
         setPuntosVida(vida);
-        System.out.println(nombre + "recibe" + cantidad + "de daño. Vida restante: " + vida);;
+        System.out.println(nombre + " recibe" + cantidad + " de daño. Vida restante: " + vida);
     }
 
     /**
@@ -83,7 +83,12 @@ public class Luchador implements Imprimible
     public boolean estaVivo()
     {
         // TODO Ejercicio 3.2 (sustituye el return false)
-        return false;
+        if (puntosVida > 0){
+            return true;
+        }else {
+            return false;
+        }
+
     }
 
     /**
@@ -94,6 +99,10 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo)
     {
         // TODO Ejercicio 3.3
+        enemigo.recibirDano(getInventario().getArmaEnUso().calcularDano());
+        System.out.println(enemigo.nombre + " ataca a " + nombre + " con " +
+                getInventario().getArmaEnUso().getNombre() + "(" +
+                getInventario().getArmaEnUso().calcularDano() + " de daño)");
     }
 
     /**
@@ -106,6 +115,7 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo, int danoExtra)
     {
         // TODO Ejercicio 3.3
+        System.out.println();
     }
 
     /**
